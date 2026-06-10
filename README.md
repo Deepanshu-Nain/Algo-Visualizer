@@ -2,6 +2,12 @@
 
 A visual, interactive guide to understanding algorithms — built from scratch with vanilla HTML, CSS, and JavaScript. No frameworks, no build tools, just code.
 
+### 🔗 [algo-visualizer-coral-kappa.vercel.app](https://algo-visualizer-coral-kappa.vercel.app/)
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://algo-visualizer-coral-kappa.vercel.app/)
+
+---
+
 ![Algorithms Visualizer](https://img.shields.io/badge/vanilla-JS-f0db4f?style=flat-square&logo=javascript&logoColor=black)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
