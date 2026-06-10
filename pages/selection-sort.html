@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selection Sort — Algorithms Visualizer</title>
+    <meta name="description" content="Interactive visualization of Selection Sort — watch bars highlight as the minimum element is found and placed in each pass." />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/algo-page.css" />
+</head>
+<body>
+
+    <header class="page-header">
+        <a href="../index.html" class="back-link" id="back-home">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            Home
+        </a>
+        <span class="algo-title">Selection Sort</span>
+        <span class="algo-complexity">O(n²) time · O(1) space</span>
+    </header>
+
+    <div class="layout">
+
+        <section class="panel panel-canvas">
+            <div class="canvas-wrapper">
+                <canvas id="myCanvas"></canvas>
+            </div>
+        </section>
+
+        <section class="panel panel-desc">
+            <p class="desc-title">How it works</p>
+            <div class="desc-text">
+                <p>Selection Sort divides the array into a sorted and an unsorted region. It repeatedly finds the minimum element in the unsorted region and moves it to the end of the sorted region.</p>
+                <ol>
+                    <li>Start with the entire array unsorted.</li>
+                    <li>Scan the unsorted region to find the minimum value.</li>
+                    <li>Swap the minimum with the first unsorted element.</li>
+                    <li>Expand the sorted region by one, repeat until done.</li>
+                </ol>
+            </div>
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:#D4AD82"></div>
+                    Comparing
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:#41B3A3"></div>
+                    Min found / Swap
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:#85DCBA"></div>
+                    Sorted
+                </div>
+            </div>
+        </section>
+
+        <section class="panel panel-right">
+
+            <div class="controls-section">
+                <div class="controls-row">
+                    <button class="btn btn-primary" id="sortButton">Sort</button>
+                    <button class="btn btn-ghost"   id="resetButton">New Array</button>
+                </div>
+                <div class="speed-control">
+                    <span class="speed-label">Speed</span>
+                    <input type="range" class="speed-slider" id="speedSlider" min="1" max="5" value="3" />
+                </div>
+                <div class="status-badge">
+                    <div class="status-dot" id="statusDot"></div>
+                    <span class="status-text">Ready</span>
+                </div>
+            </div>
+
+            <div class="code-section">
+                <p class="code-section-label">C++ Implementation</p>
+                <div class="code-shell">
+<pre><span class="cm">// Selection Sort — C++</span>
+<span class="kw">#include</span> <span class="st">&lt;vector&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="ty">void</span> <span class="fn">selectionSort</span>(<span class="ty">vector</span>&lt;<span class="ty">int</span>&gt;&amp; v) {
+    <span class="ty">int</span> n = v.size();
+
+    <span class="kw">for</span> (<span class="ty">int</span> i = <span class="st">0</span>; i &lt; n - <span class="st">1</span>; i++) {
+        <span class="cm">// Find minimum in unsorted region</span>
+        <span class="ty">int</span> minIdx = i;
+
+        <span class="kw">for</span> (<span class="ty">int</span> j = i + <span class="st">1</span>; j &lt; n; j++) {
+            <span class="kw">if</span> (v[j] &lt; v[minIdx]) {
+                minIdx = j;
+            }
+        }
+
+        <span class="cm">// Swap minimum into position</span>
+        <span class="kw">if</span> (minIdx != i) {
+            swap(v[i], v[minIdx]);
+        }
+    }
+}
+
+<span class="ty">int</span> <span class="fn">main</span>() {
+    vector&lt;<span class="ty">int</span>&gt; v = {<span class="st">64, 25, 12, 22, 11</span>};
+    selectionSort(v);
+    <span class="kw">return</span> <span class="st">0</span>;
+}</pre>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <script src="../js/core/math.js"></script>
+    <script src="../js/core/particle.js"></script>
+    <script src="../js/core/sticks.js"></script>
+    <script src="../js/sorting/sorting-engine.js"></script>
+    <script src="../js/sorting/selection-sort.js"></script>
+    <script>
+        const engine = new SortingEngine('myCanvas', selectionSort, { useBird: false, n: 28 });
+
+        document.getElementById('sortButton').addEventListener('click', () => {
+            engine.startSort();
+            document.getElementById('sortButton').disabled = true;
+        });
+        document.getElementById('resetButton').addEventListener('click', () => {
+            engine.reset();
+            document.getElementById('sortButton').disabled = false;
+        });
+        document.getElementById('speedSlider').addEventListener('input', (e) => {
+            engine.setSpeed(+e.target.value);
+        });
+        engine.setSpeed(3);
+    </script>
+
+</body>
+</html>

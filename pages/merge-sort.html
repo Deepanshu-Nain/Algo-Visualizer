@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merge Sort — Algorithms Visualizer</title>
+    <meta name="description" content="Interactive visualization of Merge Sort — watch the divide-and-conquer strategy split and merge the array." />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/algo-page.css" />
+</head>
+<body>
+
+    <header class="page-header">
+        <a href="../index.html" class="back-link" id="back-home">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            Home
+        </a>
+        <span class="algo-title">Merge Sort</span>
+        <span class="algo-complexity">O(n log n) time · O(n) space</span>
+    </header>
+
+    <div class="layout">
+
+        <section class="panel panel-canvas">
+            <div class="canvas-wrapper">
+                <canvas id="myCanvas"></canvas>
+            </div>
+        </section>
+
+        <section class="panel panel-desc">
+            <p class="desc-title">How it works</p>
+            <div class="desc-text">
+                <p>Merge Sort is a divide-and-conquer algorithm that recursively splits the array in half, sorts each half, then merges them back into one sorted array.</p>
+                <ol>
+                    <li>Divide the array into two halves.</li>
+                    <li>Recursively sort each half.</li>
+                    <li>Merge the two sorted halves by comparing elements and placing the smaller one first.</li>
+                    <li>Repeat until the full array is merged.</li>
+                </ol>
+                <p>Guaranteed O(n log n) — much faster than Bubble or Insertion Sort on large datasets.</p>
+            </div>
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:#D4AD82"></div>
+                    Comparing
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:#7EBDC2"></div>
+                    Overwriting
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:#85DCBA"></div>
+                    Sorted
+                </div>
+            </div>
+        </section>
+
+        <section class="panel panel-right">
+
+            <div class="controls-section">
+                <div class="controls-row">
+                    <button class="btn btn-primary" id="sortButton">Sort</button>
+                    <button class="btn btn-ghost"   id="resetButton">New Array</button>
+                </div>
+                <div class="speed-control">
+                    <span class="speed-label">Speed</span>
+                    <input type="range" class="speed-slider" id="speedSlider" min="1" max="5" value="3" />
+                </div>
+                <div class="status-badge">
+                    <div class="status-dot" id="statusDot"></div>
+                    <span class="status-text">Ready</span>
+                </div>
+            </div>
+
+            <div class="code-section">
+                <p class="code-section-label">C++ Implementation</p>
+                <div class="code-shell">
+<pre><span class="cm">// Merge Sort — C++</span>
+<span class="kw">#include</span> <span class="st">&lt;vector&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="ty">void</span> <span class="fn">merge</span>(<span class="ty">vector</span>&lt;<span class="ty">int</span>&gt;&amp; v, <span class="ty">int</span> lo,
+           <span class="ty">int</span> mid, <span class="ty">int</span> hi) {
+    <span class="ty">vector</span>&lt;<span class="ty">int</span>&gt; tmp(v.begin()+lo,
+                    v.begin()+hi+<span class="st">1</span>);
+    <span class="ty">int</span> i = <span class="st">0</span>, j = mid - lo + <span class="st">1</span>, k = lo;
+
+    <span class="kw">while</span> (i &lt;= mid - lo &amp;&amp; j &lt; tmp.size())
+        v[k++] = (tmp[i] &lt;= tmp[j])
+                 ? tmp[i++] : tmp[j++];
+    <span class="kw">while</span> (i &lt;= mid - lo) v[k++] = tmp[i++];
+    <span class="kw">while</span> (j &lt; tmp.size()) v[k++] = tmp[j++];
+}
+
+<span class="ty">void</span> <span class="fn">mergeSort</span>(<span class="ty">vector</span>&lt;<span class="ty">int</span>&gt;&amp; v,
+              <span class="ty">int</span> lo, <span class="ty">int</span> hi) {
+    <span class="kw">if</span> (lo &gt;= hi) <span class="kw">return</span>;
+    <span class="ty">int</span> mid = (lo + hi) / <span class="st">2</span>;
+    mergeSort(v, lo, mid);
+    mergeSort(v, mid + <span class="st">1</span>, hi);
+    merge(v, lo, mid, hi);
+}
+
+<span class="ty">int</span> <span class="fn">main</span>() {
+    vector&lt;<span class="ty">int</span>&gt; v = {<span class="st">38, 27, 43, 3, 9</span>};
+    mergeSort(v, <span class="st">0</span>, v.size() - <span class="st">1</span>);
+    <span class="kw">return</span> <span class="st">0</span>;
+}</pre>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <script src="../js/core/math.js"></script>
+    <script src="../js/core/particle.js"></script>
+    <script src="../js/core/sticks.js"></script>
+    <script src="../js/sorting/sorting-engine.js"></script>
+    <script src="../js/sorting/merge-sort.js"></script>
+    <script>
+        const engine = new SortingEngine('myCanvas', mergeSort, { useBird: false, n: 32 });
+
+        document.getElementById('sortButton').addEventListener('click', () => {
+            engine.startSort();
+            document.getElementById('sortButton').disabled = true;
+        });
+        document.getElementById('resetButton').addEventListener('click', () => {
+            engine.reset();
+            document.getElementById('sortButton').disabled = false;
+        });
+        document.getElementById('speedSlider').addEventListener('input', (e) => {
+            engine.setSpeed(+e.target.value);
+        });
+        engine.setSpeed(3);
+    </script>
+
+</body>
+</html>

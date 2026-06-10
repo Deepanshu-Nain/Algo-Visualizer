@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Insertion Sort — Algorithms Visualizer</title>
+    <meta name="description" content="Interactive visualization of Insertion Sort — see how each element is inserted into its correct position in the sorted region." />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/algo-page.css" />
+</head>
+<body>
+
+    <header class="page-header">
+        <a href="../index.html" class="back-link" id="back-home">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            Home
+        </a>
+        <span class="algo-title">Insertion Sort</span>
+        <span class="algo-complexity">O(n²) time · O(1) space</span>
+    </header>
+
+    <div class="layout">
+
+        <section class="panel panel-canvas">
+            <div class="canvas-wrapper">
+                <canvas id="myCanvas"></canvas>
+            </div>
+        </section>
+
+        <section class="panel panel-desc">
+            <p class="desc-title">How it works</p>
+            <div class="desc-text">
+                <p>Insertion Sort builds a sorted array one element at a time. It takes each new element and inserts it into the correct position within the already-sorted portion.</p>
+                <ol>
+                    <li>Start with the first element (trivially sorted).</li>
+                    <li>Pick the next element from the unsorted region.</li>
+                    <li>Compare it backward against the sorted region.</li>
+                    <li>Shift elements right until the correct spot is found, then insert.</li>
+                </ol>
+                <p>Very efficient on nearly-sorted data — best case is O(n).</p>
+            </div>
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:#D4AD82"></div>
+                    Comparing
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:#41B3A3"></div>
+                    Shifting
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:#85DCBA"></div>
+                    Sorted
+                </div>
+            </div>
+        </section>
+
+        <section class="panel panel-right">
+
+            <div class="controls-section">
+                <div class="controls-row">
+                    <button class="btn btn-primary" id="sortButton">Sort</button>
+                    <button class="btn btn-ghost"   id="resetButton">New Array</button>
+                </div>
+                <div class="speed-control">
+                    <span class="speed-label">Speed</span>
+                    <input type="range" class="speed-slider" id="speedSlider" min="1" max="5" value="3" />
+                </div>
+                <div class="status-badge">
+                    <div class="status-dot" id="statusDot"></div>
+                    <span class="status-text">Ready</span>
+                </div>
+            </div>
+
+            <div class="code-section">
+                <p class="code-section-label">C++ Implementation</p>
+                <div class="code-shell">
+<pre><span class="cm">// Insertion Sort — C++</span>
+<span class="kw">#include</span> <span class="st">&lt;vector&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="ty">void</span> <span class="fn">insertionSort</span>(<span class="ty">vector</span>&lt;<span class="ty">int</span>&gt;&amp; v) {
+    <span class="ty">int</span> n = v.size();
+
+    <span class="kw">for</span> (<span class="ty">int</span> i = <span class="st">1</span>; i &lt; n; i++) {
+        <span class="ty">int</span> key = v[i];
+        <span class="ty">int</span> j = i - <span class="st">1</span>;
+
+        <span class="cm">// Shift elements greater than key</span>
+        <span class="kw">while</span> (j &gt;= <span class="st">0</span> &amp;&amp; v[j] &gt; key) {
+            v[j + <span class="st">1</span>] = v[j];
+            j--;
+        }
+
+        <span class="cm">// Insert key in correct position</span>
+        v[j + <span class="st">1</span>] = key;
+    }
+}
+
+<span class="ty">int</span> <span class="fn">main</span>() {
+    vector&lt;<span class="ty">int</span>&gt; v = {<span class="st">12, 11, 13, 5, 6</span>};
+    insertionSort(v);
+    <span class="kw">return</span> <span class="st">0</span>;
+}</pre>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <script src="../js/core/math.js"></script>
+    <script src="../js/core/particle.js"></script>
+    <script src="../js/core/sticks.js"></script>
+    <script src="../js/sorting/sorting-engine.js"></script>
+    <script src="../js/sorting/insertion-sort.js"></script>
+    <script>
+        const engine = new SortingEngine('myCanvas', insertionSort, { useBird: false, n: 28 });
+
+        document.getElementById('sortButton').addEventListener('click', () => {
+            engine.startSort();
+            document.getElementById('sortButton').disabled = true;
+        });
+        document.getElementById('resetButton').addEventListener('click', () => {
+            engine.reset();
+            document.getElementById('sortButton').disabled = false;
+        });
+        document.getElementById('speedSlider').addEventListener('input', (e) => {
+            engine.setSpeed(+e.target.value);
+        });
+        engine.setSpeed(3);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Algorithms Visualizer</title>
+    <meta name="description" content="An interactive visual guide to understanding sorting algorithms and pathfinding — Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quick Sort, and Dijkstra's Algorithm." />
+    <link rel="stylesheet" href="css/global.css" />
+    <style>
+        /* ── Landing page specific styles ───────────────────── */
+        .landing {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── Header ─────────────────────────────────────────── */
+        .site-header {
+            padding: 48px 60px 0;
+        }
+
+        .site-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            font-weight: 400;
+            color: var(--text-primary);
+            letter-spacing: 0.03em;
+            line-height: 1.1;
+        }
+
+        .site-subtitle {
+            font-family: var(--font-body);
+            font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+            color: var(--text-muted);
+            margin-top: 12px;
+            font-weight: 400;
+        }
+
+        .site-divider {
+            width: 40px;
+            height: 2px;
+            background: var(--accent);
+            margin-top: 24px;
+        }
+
+        /* ── Main content ────────────────────────────────────── */
+        .content {
+            flex: 1;
+            padding: 48px 60px 60px;
+        }
+
+        .section-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-family: var(--font-body);
+            margin-bottom: 20px;
+        }
+
+        /* ── Algorithm card grid ─────────────────────────────── */
+        .algo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 48px;
+        }
+
+        .algo-card {
+            display: block;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .algo-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent);
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.25s ease;
+        }
+
+        .algo-card:hover {
+            border-color: var(--border-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .algo-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .algo-card.disabled {
+            opacity: 0.35;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .card-name {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            letter-spacing: 0.04em;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .card-tag {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            padding: 2px 8px;
+            border-radius: 3px;
+            letter-spacing: 0.04em;
+        }
+
+        .card-tag.accent {
+            color: var(--accent-light);
+            border-color: var(--accent);
+        }
+
+        /* ── Pathfinding row ─────────────────────────────────── */
+        .pathfinding-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 12px;
+        }
+
+        .algo-card.pathfinding .card-name {
+            color: #91C4BC;
+        }
+
+        .algo-card.pathfinding::before {
+            background: #41B3A3;
+        }
+
+        /* ── Footer ─────────────────────────────────────────── */
+        .site-footer {
+            padding: 20px 60px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .creator-credit {
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .creator-credit span {
+            color: var(--accent-light);
+        }
+
+        @media (max-width: 600px) {
+            .site-header, .content, .site-footer { padding-left: 24px; padding-right: 24px; }
+            .site-title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="landing">
+
+        <!-- Header -->
+        <header class="site-header">
+            <h1 class="site-title">Algorithms<br>Visualizer</h1>
+            <p class="site-subtitle">A visual guide to understanding algorithms — built to learn, not just watch.</p>
+            <div class="site-divider"></div>
+        </header>
+
+        <!-- Main content -->
+        <main class="content">
+
+            <!-- Sorting Algorithms -->
+            <p class="section-label">Sorting Algorithms</p>
+            <div class="algo-grid" id="sorting-grid">
+
+                <a href="pages/bubble-sort.html" class="algo-card" id="card-bubble">
+                    <p class="card-name">Bubble Sort</p>
+                    <p class="card-desc">Repeatedly swap adjacent elements until the array is sorted.</p>
+                    <div class="card-meta">
+                        <span class="card-tag">O(n²)</span>
+                        <span class="card-tag accent">Bird walks</span>
+                    </div>
+                </a>
+
+                <a href="pages/selection-sort.html" class="algo-card" id="card-selection">
+                    <p class="card-name">Selection Sort</p>
+                    <p class="card-desc">Find the minimum in the unsorted region and place it at the front.</p>
+                    <div class="card-meta">
+                        <span class="card-tag">O(n²)</span>
+                    </div>
+                </a>
+
+                <a href="pages/insertion-sort.html" class="algo-card" id="card-insertion">
+                    <p class="card-name">Insertion Sort</p>
+                    <p class="card-desc">Insert each element into its correct position in the already-sorted region.</p>
+                    <div class="card-meta">
+                        <span class="card-tag">O(n²)</span>
+                        <span class="card-tag">Adaptive</span>
+                    </div>
+                </a>
+
+                <a href="pages/merge-sort.html" class="algo-card" id="card-merge">
+                    <p class="card-name">Merge Sort</p>
+                    <p class="card-desc">Divide the array in half, sort each half, then merge them together.</p>
+                    <div class="card-meta">
+                        <span class="card-tag">O(n log n)</span>
+                        <span class="card-tag">Stable</span>
+                    </div>
+                </a>
+
+                <a href="pages/quick-sort.html" class="algo-card" id="card-quick">
+                    <p class="card-name">Quick Sort</p>
+                    <p class="card-desc">Pick a pivot, partition around it, then sort each partition recursively.</p>
+                    <div class="card-meta">
+                        <span class="card-tag">O(n log n)</span>
+                        <span class="card-tag">In-place</span>
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- Pathfinding -->
+            <p class="section-label">Pathfinding</p>
+            <div class="pathfinding-grid">
+
+                <a href="pages/dijkstra.html" class="algo-card pathfinding" id="card-dijkstra">
+                    <p class="card-name">Dijkstra's Algorithm</p>
+                    <p class="card-desc">Find the shortest path between two nodes on a weighted graph. Draw walls, place start & end, then watch it explore.</p>
+                    <div class="card-meta">
+                        <span class="card-tag">O((V + E) log V)</span>
+                        <span class="card-tag">Shortest path</span>
+                    </div>
+                </a>
+
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <p class="creator-credit">— <span>Deepanshu Nain</span></p>
+            <p class="creator-credit" style="font-family: var(--font-mono); font-size: 0.72rem;">
+                Algorithms Visualizer
+            </p>
+        </footer>
+
+    </div>
+</body>
+</html>

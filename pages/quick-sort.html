@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Sort — Algorithms Visualizer</title>
+    <meta name="description" content="Interactive visualization of Quick Sort — watch the pivot element partition the array into two regions." />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/algo-page.css" />
+</head>
+<body>
+
+    <header class="page-header">
+        <a href="../index.html" class="back-link" id="back-home">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            Home
+        </a>
+        <span class="algo-title">Quick Sort</span>
+        <span class="algo-complexity">O(n log n) avg · O(n²) worst · O(1) space</span>
+    </header>
+
+    <div class="layout">
+
+        <section class="panel panel-canvas">
+            <div class="canvas-wrapper">
+                <canvas id="myCanvas"></canvas>
+            </div>
+        </section>
+
+        <section class="panel panel-desc">
+            <p class="desc-title">How it works</p>
+            <div class="desc-text">
+                <p>Quick Sort selects a pivot element and partitions the array so that all elements less than the pivot come before it and all greater elements come after. It then recursively sorts each partition.</p>
+                <ol>
+                    <li>Pick a pivot element (here: the last element).</li>
+                    <li>Partition — move all smaller elements to the left, larger to the right.</li>
+                    <li>The pivot is now in its final sorted position.</li>
+                    <li>Recursively apply to the left and right partitions.</li>
+                </ol>
+                <p>One of the fastest algorithms in practice — very cache-friendly.</p>
+            </div>
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:#E0DDD8"></div>
+                    Pivot
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:#D4AD82"></div>
+                    Comparing
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:#41B3A3"></div>
+                    Swapping
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:#85DCBA"></div>
+                    Sorted
+                </div>
+            </div>
+        </section>
+
+        <section class="panel panel-right">
+
+            <div class="controls-section">
+                <div class="controls-row">
+                    <button class="btn btn-primary" id="sortButton">Sort</button>
+                    <button class="btn btn-ghost"   id="resetButton">New Array</button>
+                </div>
+                <div class="speed-control">
+                    <span class="speed-label">Speed</span>
+                    <input type="range" class="speed-slider" id="speedSlider" min="1" max="5" value="3" />
+                </div>
+                <div class="status-badge">
+                    <div class="status-dot" id="statusDot"></div>
+                    <span class="status-text">Ready</span>
+                </div>
+            </div>
+
+            <div class="code-section">
+                <p class="code-section-label">C++ Implementation</p>
+                <div class="code-shell">
+<pre><span class="cm">// Quick Sort (Lomuto) — C++</span>
+<span class="kw">#include</span> <span class="st">&lt;vector&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="ty">int</span> <span class="fn">partition</span>(<span class="ty">vector</span>&lt;<span class="ty">int</span>&gt;&amp; v,
+              <span class="ty">int</span> lo, <span class="ty">int</span> hi) {
+    <span class="ty">int</span> pivot = v[hi];
+    <span class="ty">int</span> i = lo - <span class="st">1</span>;
+
+    <span class="kw">for</span> (<span class="ty">int</span> j = lo; j &lt; hi; j++) {
+        <span class="kw">if</span> (v[j] &lt;= pivot) {
+            swap(v[++i], v[j]);
+        }
+    }
+    swap(v[i + <span class="st">1</span>], v[hi]);
+    <span class="kw">return</span> i + <span class="st">1</span>;
+}
+
+<span class="ty">void</span> <span class="fn">quickSort</span>(<span class="ty">vector</span>&lt;<span class="ty">int</span>&gt;&amp; v,
+              <span class="ty">int</span> lo, <span class="ty">int</span> hi) {
+    <span class="kw">if</span> (lo &gt;= hi) <span class="kw">return</span>;
+    <span class="ty">int</span> p = partition(v, lo, hi);
+    quickSort(v, lo, p - <span class="st">1</span>);
+    quickSort(v, p + <span class="st">1</span>, hi);
+}
+
+<span class="ty">int</span> <span class="fn">main</span>() {
+    vector&lt;<span class="ty">int</span>&gt; v = {<span class="st">10, 7, 8, 9, 1, 5</span>};
+    quickSort(v, <span class="st">0</span>, v.size() - <span class="st">1</span>);
+    <span class="kw">return</span> <span class="st">0</span>;
+}</pre>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <script src="../js/core/math.js"></script>
+    <script src="../js/core/particle.js"></script>
+    <script src="../js/core/sticks.js"></script>
+    <script src="../js/sorting/sorting-engine.js"></script>
+    <script src="../js/sorting/quick-sort.js"></script>
+    <script>
+        const engine = new SortingEngine('myCanvas', quickSort, { useBird: false, n: 30 });
+
+        document.getElementById('sortButton').addEventListener('click', () => {
+            engine.startSort();
+            document.getElementById('sortButton').disabled = true;
+        });
+        document.getElementById('resetButton').addEventListener('click', () => {
+            engine.reset();
+            document.getElementById('sortButton').disabled = false;
+        });
+        document.getElementById('speedSlider').addEventListener('input', (e) => {
+            engine.setSpeed(+e.target.value);
+        });
+        engine.setSpeed(3);
+    </script>
+
+</body>
+</html>
